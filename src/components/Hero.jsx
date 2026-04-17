@@ -74,7 +74,7 @@ export default function Hero() {
         </p>
       </div>
 
-      <div style={{ position: 'relative', zIndex: 1 }}>
+      <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', gap: 8 }}>
         <div style={{
           padding: '14px 16px',
           background: 'rgba(0,153,153,0.06)',
@@ -88,6 +88,21 @@ export default function Hero() {
             License Configurator
           </span>
           Baseado na lista oficial de MLFBs SIEMENS WinCC Unified V21
+        </div>
+        <div style={{
+          padding: '10px 14px', borderRadius: 8,
+          background: 'rgba(251,191,36,0.05)', border: '1px solid rgba(251,191,36,0.2)',
+          fontSize: '11px', color: 'rgba(251,191,36,0.8)', lineHeight: 1.55,
+        }}>
+          Esta não é uma ferramenta oficial SIEMENS. A ferramenta oficial é o{' '}
+          <a
+            href="https://www.siemens.com/en-us/products/tia/selection-tool/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: 'rgba(0,204,204,0.9)', fontWeight: 600 }}
+          >
+            TIA Selection Tool
+          </a>.
         </div>
       </div>
     </div>

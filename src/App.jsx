@@ -168,6 +168,39 @@ export default function App() {
           </div>
         )}
 
+        {/* Top links & disclaimer */}
+        <div style={{ marginBottom: 16, display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <a
+            href="https://sales-specilist-tool.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: 6,
+              fontSize: '12px', fontWeight: 600, color: 'var(--text-accent)',
+              textDecoration: 'none', padding: '6px 12px',
+              background: 'var(--accent-dim)', border: '1px solid var(--accent-border)',
+              borderRadius: 6, width: 'fit-content',
+            }}
+          >
+            ↗ Acessar Sales Specialist Tool
+          </a>
+          <div style={{
+            padding: '8px 14px', borderRadius: 7,
+            background: 'rgba(251,191,36,0.05)', border: '1px solid rgba(251,191,36,0.2)',
+            fontSize: '12px', color: 'rgba(251,191,36,0.85)', lineHeight: 1.55,
+          }}>
+            Esta não é uma ferramenta oficial SIEMENS. A ferramenta oficial de seleção é o{' '}
+            <a
+              href="https://www.siemens.com/en-us/products/tia/selection-tool/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'var(--accent)', fontWeight: 600 }}
+            >
+              TIA Selection Tool
+            </a>.
+          </div>
+        </div>
+
         <StepIndicator steps={steps} current={currentStepNum()} />
 
         <div style={{ marginBottom: '1.5rem' }}>

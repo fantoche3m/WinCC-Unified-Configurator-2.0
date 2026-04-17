@@ -127,7 +127,7 @@ export const LOGGING_OPTIONS = [
 export const OPTIONAL_LICENSES = {
   database: { name: 'WinCC Unified Database Storage V21',           osd: '6AV2154-0BS02-5LA0', pen: '6AV2154-0BS02-5AA0' },
   reporting:{ name: 'WinCC Unified Report Execution',               osd: '6AV2157-0BQ02-5LB0', pen: '6AV2157-0BQ02-5AB0' },
-  paco:     { name: 'WinCC Unified Paco',                           osd: '6AV2154-0BP02-5LB0', pen: '6AV2154-0BP02-5AB0' },
+  paco:     { name: 'WinCC Unified PaCo',                           osd: '6AV2154-0BP02-5LB0', pen: '6AV2154-0BP02-5AB0' },
   prodiag:  { name: 'WinCC Unified ProDiag',                        osd: '6AV2157-0BD02-5LB0', pen: '6AV2157-0BD02-5AB0' },
   graphql:  { name: 'WinCC Unified Connectivity GraphQL Logged Data',osd: '6AV2157-1GK02-5LB0', pen: '6AV2157-1GK02-5AB0' },
 }

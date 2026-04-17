@@ -12,7 +12,7 @@ function getRTLicense(rtId) {
   return RT_LICENSES.find(r => r.id === rtId)
 }
 
-function buildServerLicenses(srv, delivery, multiplier = 1) {
+function buildServerLicenses(srv, delivery, multiplier = 1, isRedundant = false) {
   const lines = []
   const m = delivery === 'osd' ? 'osd' : 'pen'
 
@@ -40,7 +40,7 @@ function buildServerLicenses(srv, delivery, multiplier = 1) {
     const lo = LOGGING_OPTIONS.find(l => l.id === opts.logging)
     if (lo) lines.push({ name: lo.name, mlfb: lo[m], qty: 1 * multiplier, section: 'Opcionais' })
   }
-  if (opts.database === true) {
+  if (isRedundant || opts.database === true) {
     const lic = OPTIONAL_LICENSES.database
     lines.push({ name: lic.name, mlfb: lic[m], qty: 1 * multiplier, section: 'Opcionais' })
   }
@@ -89,7 +89,7 @@ function buildAllLicenses(state) {
     servers.forEach((srv, i) => {
       const label = isRedundant ? `Par ${i + 1}` : `Servidor ${i + 1}`
       const multiplier = isRedundant ? 2 : 1
-      const srvLines = buildServerLicenses(srv, state.delivery, multiplier)
+      const srvLines = buildServerLicenses(srv, state.delivery, multiplier, isRedundant)
       srvLines.forEach(l => lines.push({ ...l, serverLabel: label, delivery: multiplier === 2 ? `${deliveryLabel} (×2)` : deliveryLabel }))
 
       // Redundancy license — always OSD, always 1 per pair

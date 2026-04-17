@@ -23,7 +23,7 @@ const OPTIONALS_CONFIG = [
     type: 'yesno',
   },
   {
-    key: 'paco', label: 'Paco — Controle de Parâmetros',
+    key: 'paco', label: 'PaCo — Controle de Parâmetros',
     question: 'Deseja adicionar licença de controle de parâmetros?',
     tooltip: 'Permite a criação de receitas e configurações operacionais do processo. Ideal para indústrias com múltiplos produtos que exigem troca de parâmetros.',
     type: 'yesno',
@@ -32,6 +32,7 @@ const OPTIONALS_CONFIG = [
     key: 'prodiag', label: 'ProDiag',
     question: 'Deseja adicionar licença ProDiag?',
     tooltip: 'Sistema de diagnóstico inteligente de falhas integrado com o TIA Portal. Facilita a identificação e resolução de problemas no processo.',
+    note: 'Atenção: o ProDiag exige duas licenças distintas — uma para o WinCC Unified (SCADA) e uma para cada CLP (PLC). Esta ferramenta inclui apenas a licença do SCADA. A licença do PLC deve ser especificada separadamente no TIA Portal.',
     type: 'yesno',
   },
   {
@@ -125,6 +126,13 @@ export default function Step7({ state, setState, serverIndex, onNext, onBack }) 
 
       {/* RT License */}
       <Section label="LICENÇA RUNTIME — POWER TAGS" tooltip="Power Tags são as variáveis de processo conectadas ao runtime. O número de tags define o tamanho máximo do projeto que poderá ser executado neste servidor.">
+        <div style={{
+          padding: '10px 14px', borderRadius: 7, marginBottom: 10,
+          background: 'rgba(74,158,255,0.06)', border: '1px solid rgba(74,158,255,0.2)',
+          fontSize: '13px', color: 'rgba(74,158,255,0.9)', lineHeight: 1.55,
+        }}>
+          Escolha uma licença Runtime com quantidade de Power Tags igual ou superior ao número de tags do seu projeto. A licença de engenharia (ES) define o tamanho máximo do programa — a licença Runtime deve ser compatível para que o projeto possa ser executado sem restrições.
+        </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 8, marginTop: 10 }}>
           {RT_LICENSES.map(rt => (
             <div key={rt.id} onClick={() => setRT(rt.id)} style={{
@@ -159,7 +167,17 @@ export default function Step7({ state, setState, serverIndex, onNext, onBack }) 
           LICENÇAS OPCIONAIS
         </div>
 
-        {OPTIONALS_CONFIG.map(opt => (
+        {isRedundant && (
+          <div style={{
+            padding: '10px 14px', borderRadius: 7, marginBottom: 14,
+            background: 'rgba(248,113,113,0.06)', border: '1px solid rgba(248,113,113,0.2)',
+            fontSize: '13px', color: 'rgba(248,113,113,0.9)', lineHeight: 1.55,
+          }}>
+            Arquitetura redundante: a licença <strong>Database Storage</strong> é obrigatória e já será incluída automaticamente (2 licenças por par).
+          </div>
+        )}
+
+        {OPTIONALS_CONFIG.filter(opt => !(opt.key === 'database' && isRedundant)).map(opt => (
           <div key={opt.key} style={{
             padding: '16px 18px', borderRadius: 8, marginBottom: 10,
             background: 'var(--bg-card)', border: '1px solid var(--border)',
@@ -171,6 +189,15 @@ export default function Step7({ state, setState, serverIndex, onNext, onBack }) 
                   <Tooltip text={opt.tooltip} />
                 </div>
                 <span style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: 3, display: 'block' }}>{opt.question}</span>
+                {opt.note && (
+                  <span style={{
+                    fontSize: '12px', color: 'rgba(251,191,36,0.85)', marginTop: 6, display: 'block',
+                    lineHeight: 1.5, padding: '6px 10px', borderRadius: 5,
+                    background: 'rgba(251,191,36,0.06)', border: '1px solid rgba(251,191,36,0.2)',
+                  }}>
+                    {opt.note}
+                  </span>
+                )}
               </div>
               {opt.type === 'yesno' && (
                 <div style={{ display: 'flex', gap: 8, marginTop: 2 }}>
